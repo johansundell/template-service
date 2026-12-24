@@ -8,4 +8,4 @@ When working on a ticket or issue, always create a dedicated branch before makin
   - Types: `feat`, `fix`, `chore`, `docs`, `refactor`
   - Examples: `fix/118-config-read-env-twice`, `feat/50-debug-access-log`, `chore/48-cleanup`
 - **Base Branch**: Always branch off the latest `master`.
-- **Isolation**: Keep all changes, tests, and commits strictly within the ticket branch. Do not commit directly to `master`.
+- **Isolation**: Keep all changes, tests, and commits strictly within the ticket branch. Do not commit directly to `master`. **Exception**: `make bump-release` commits and pushes the release's version bump (`chore: bump version to vX.Y.Z`) directly to the default branch.

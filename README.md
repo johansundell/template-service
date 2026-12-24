@@ -134,6 +134,8 @@ make build
 
 The cross-platform targets (`make compile`, `make dist`, `make release`) need `gox` and `github-release`. Install them once with `make deps`; they go into `$(go env GOPATH)/bin`, which must be on your `PATH`.
 
+`make bump-release` makes a whole release: it bumps `VERSION` in the `Makefile`, runs the tests, pushes the version commit to the default branch and runs `make release`. It bumps the patch version unless you pass `BUMP=minor`, `BUMP=major` or `BUMP=v1.2.3`, and `DRY_RUN=1` only checks. It needs `GITHUB_TOKEN`. In Claude Code, `/bump-release` runs it and checks the result.
+
 The service resolves paths relative to **its binary's folder**: the `assets` and `tmpl` folders when `USE_FILE_SYSTEM=true`, a `.env` file (after the current directory), and the default `SQLITE_PATH`. `go run .` builds the binary in a temporary Go folder, which has two effects:
 
 - **`USE_FILE_SYSTEM=true` doesn't work with `go run .`**: the assets and templates aren't found, so `GET /` returns 500 and `/assets/...` returns 404. Use embedded assets (the default), or build first with `go build` or `make build` and run the binary from the repo, as above.
